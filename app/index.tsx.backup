@@ -1,0 +1,159 @@
+import React from 'react';
+import {
+  View, Text, ScrollView, StyleSheet, TouchableOpacity,
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
+import { SPORTS } from '../constants/sports';
+import SportCard from '../components/SportCard';
+import { COLORS } from '../constants/colors';
+
+export default function HomeScreen() {
+  const router = useRouter();
+
+  return (
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      {/* ヒーローバナー */}
+      <LinearGradient
+        colors={['#FF6B6B', '#FF8E53']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.hero}
+      >
+        <Text style={styles.heroEmoji}>🏆</Text>
+        <Text style={styles.heroTitle}>スポーツキッズ{'\n'}ごはん</Text>
+        <Text style={styles.heroSub}>スポーツ栄養学で子どもの力を引き出す食育アプリ</Text>
+      </LinearGradient>
+
+      {/* スポーツ選択 */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>スポーツを選んでね！</Text>
+        <Text style={styles.sectionSub}>スポーツに合った食事メニューを提案します</Text>
+
+        <View style={styles.grid}>
+          {SPORTS.map(sport => (
+            <SportCard
+              key={sport.id}
+              sport={sport}
+              onPress={() => router.push(`/sport/${sport.id}`)}
+            />
+          ))}
+        </View>
+      </View>
+
+      {/* 栄養知識コーナー */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>スポーツ栄養の基本</Text>
+        <View style={styles.tipsGrid}>
+          {NUTRITION_TIPS.map(tip => (
+            <View key={tip.id} style={[styles.tipCard, { backgroundColor: tip.color }]}>
+              <Text style={styles.tipEmoji}>{tip.emoji}</Text>
+              <Text style={styles.tipTitle}>{tip.title}</Text>
+              <Text style={styles.tipDesc}>{tip.desc}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      <View style={{ height: 30 }} />
+    </ScrollView>
+  );
+}
+
+const NUTRITION_TIPS = [
+  {
+    id: 1, emoji: '💪', title: 'タンパク質',
+    desc: '筋肉をつくる！肉・魚・卵・豆腐',
+    color: '#FFE5E5',
+  },
+  {
+    id: 2, emoji: '⚡', title: '炭水化物',
+    desc: 'エネルギーの元！ご飯・パン・パスタ',
+    color: '#E5F3FF',
+  },
+  {
+    id: 3, emoji: '🦴', title: 'カルシウム',
+    desc: '骨を強く！牛乳・チーズ・小魚',
+    color: '#E5FFE5',
+  },
+  {
+    id: 4, emoji: '🩸', title: '鉄分',
+    desc: '貧血予防！レバー・ほうれん草',
+    color: '#FFF5E5',
+  },
+];
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+  hero: {
+    padding: 32,
+    paddingTop: 40,
+    alignItems: 'center',
+  },
+  heroEmoji: {
+    fontSize: 56,
+    marginBottom: 8,
+  },
+  heroTitle: {
+    fontSize: 32,
+    fontWeight: '900',
+    color: '#FFFFFF',
+    textAlign: 'center',
+    lineHeight: 40,
+    marginBottom: 12,
+    letterSpacing: 1,
+  },
+  heroSub: {
+    fontSize: 13,
+    color: 'rgba(255,255,255,0.9)',
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  section: {
+    padding: 20,
+  },
+  sectionTitle: {
+    fontSize: 22,
+    fontWeight: '800',
+    color: COLORS.text.primary,
+    marginBottom: 4,
+  },
+  sectionSub: {
+    fontSize: 13,
+    color: COLORS.text.secondary,
+    marginBottom: 16,
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginHorizontal: -8,
+  },
+  tipsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  tipCard: {
+    width: '47%',
+    borderRadius: 16,
+    padding: 16,
+  },
+  tipEmoji: {
+    fontSize: 28,
+    marginBottom: 6,
+  },
+  tipTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: COLORS.text.primary,
+    marginBottom: 4,
+  },
+  tipDesc: {
+    fontSize: 12,
+    color: COLORS.text.secondary,
+    lineHeight: 18,
+  },
+});
